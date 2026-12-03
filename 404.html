@@ -7,13 +7,13 @@
 /* GitHub Pages não conhece /favorites, /explore etc.: esta página manda o visitante para o index.html
    guardando o caminho (?p=), e o index.html volta o endereço ao normal. */
 (function () {
-  var R = ["explore","explorar","favorites","favoritos","following","seguindo","top","top10","groups","grupos","gallery","galeria","search","buscar","index.html","404.html"], seg = location.pathname.split("/").filter(Boolean), base = "";
+  var R = ["explore","explorar","favorites","favoritos","following","seguindo","top","top10","groups","grupos","gallery","galeria","minhas","search","buscar","post","index.html","404.html"], seg = location.pathname.split("/").filter(Boolean), base = "";
   if (seg.length && R.indexOf(seg[0].toLowerCase()) < 0) base = "/" + seg[0];
   if (/[?&]p=/.test(location.search)) {   /* já tentou uma vez: evita ficar em loop */
     document.getElementById("m").innerHTML = 'Página não encontrada. <a href="' + base + '/">Voltar ao início</a>';
     return;
   }
   var rest = location.pathname.slice(base.length).replace(/^\/+/, "");
-  location.replace(location.origin + base + "/?p=" + encodeURIComponent(rest) + location.hash);
+  location.replace(location.origin + base + "/?p=" + encodeURIComponent(rest + location.search) + location.hash);
 })();
 </script></body></html>

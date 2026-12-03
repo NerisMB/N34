@@ -17,22 +17,17 @@ PUBLICAR
 Para atualizar depois: envie o index.html novo por cima (e o sw.js, se ele mudar).
 
 CONFIGURAR (⚙ no site)
-- Cole o User ID e a API key do Rule34 (rule34.xxx > Minha conta > Opções) e toque em Testar conexão.
+- Cole o User ID e a API key do Rule34 (rule34.xxx > Minha conta > Opções) e toque em Salvar.
   Ficam salvos só no navegador.
 
 INSTALAR NO CELULAR
 - Botão "Instalar o N34 no celular" na página inicial.
   Android/Chrome: instala com um toque. iPhone: Safari > Compartilhar > Adicionar à Tela de Início.
 
-SINCRONIZAR ENTRE APARELHOS (pelo GitHub)
-Seus dados vão cifrados para um gist SECRETO da sua conta GitHub.
-1. Em github.com/settings/tokens crie um token CLÁSSICO e marque só a permissão "gist". Copie o token (ghp_...).
-2. Em cada aparelho: ⚙ > coloque o MESMO User ID e a MESMA API key do Rule34 > cole o token em
-   "Sincronizar pelo GitHub". A sincronização começa sozinha (o ⚙ mostra "Sincronização: ok · N favoritos...").
-3. Favoritos, Seguindo, grupos, galeria e blacklist passam a acompanhar você em todos os aparelhos.
-- O token fica só no aparelho (não é sincronizado nem entra no backup).
-- Os dados são cifrados no aparelho com User ID + API key antes de sair: o GitHub só vê texto embaralhado.
-- Se trocar a API key do Rule34, os aparelhos deixam de achar os dados antigos (cria-se um gist novo).
+SINCRONIZAR ENTRE APARELHOS
+Entre no site em cada aparelho, abra ⚙ e use o MESMO User ID e a MESMA API key do Rule34. A sincronização começa sozinha.
+Seus dados vão cifrados no aparelho (com User ID + API key) para o textdb.online; o serviço só vê texto embaralhado.
+A bolinha em ⚙ > Sincronização mostra o estado: verde = em dia, amarela = sincronizando, vermelha = erro.
 
 IMAGENS E VÍDEOS
 - O visualizador abre a imagem na versão reduzida e troca sozinho pela ORIGINAL.
@@ -52,3 +47,97 @@ O token do GitHub (Gist) continua existindo como opção, mas não é mais neces
 
 --- DICA SOBRE A SINCRONIZAÇÃO ---
 Em Configurações, o botão "Testar" (ao lado de "Sincronizar agora") mostra em qual etapa a sincronização falha: envio ou leitura no textdb.online.
+
+
+NOVIDADE: ao tocar em um favorito que postou algo novo, ele é marcado como lido automaticamente (some o destaque da lista e da página inicial e o contador diminui). "Marcar tudo como visto" continua existindo.
+
+
+NOVIDADES (esta versão)
+- No visualizador, ao lado de cada personagem aparece ☆/★ para seguir ou deixar de seguir na hora.
+- Atalho G no visualizador: liga/desliga a imagem na galeria (no PC).
+- As fontes do Google ficam em cache: sem internet o visual não muda.
+- Atualize também o sw.js (agora v30) para a mudança do cache de fontes valer.
+
+- Buscas salvas: no Explorar, "☆ Salvar esta busca" fixa a pesquisa (★) no topo da lista; ✕ remove. Elas sincronizam entre aparelhos e entram no backup.
+- No visualizador, o ☆/★ de seguir agora aparece também nos artistas.
+
+MINIATURAS
+- Selos de data nas miniaturas menores e mais discretos; as imagens aparecem com um fade suave.
+
+MAIS MELHORIAS
+- Se a busca falhar (internet fraca), aparece o botão "Tentar de novo". Quando a internet volta, ele tenta sozinho.
+- O Explorar lembra a ordem (Recentes, Populares, Trending) e o período escolhidos.
+- Atalho D no visualizador (PC): baixa a imagem.
+- A busca no Explorar tenta de novo sozinha quando a internet volta (sem aviso duplicado).
+
+CORREÇÃO DA SINCRONIZAÇÃO
+- Fora do github.io (por exemplo, no Netlify), o site tentava usar uma função /api/sync que não existe nesta versão e mostrava
+  "a função de sincronização não está publicada neste site (404)". Agora ele detecta isso sozinho e usa o textdb.online.
+- Em ⚙ > Sincronização, depois de "ok" aparece "via textdb.online". O botão "Testar" mostra qual caminho está sendo usado.
+- Se o textdb.online confirmar o envio mas demorar a mostrar o dado (cache), a sincronização não dá mais erro à toa.
+
+MAIS NOVIDADES
+- ⚙ > Sincronização > "Desfazer última": aparece depois que a sincronização trouxe mudanças do outro aparelho e deixa voltar ao que este aparelho tinha antes
+  (a versão restaurada também é enviada aos outros aparelhos). Não aparece na primeira sincronização de um aparelho vazio.
+- Página inicial: as buscas salvas (★) aparecem logo acima das pesquisas recentes, com um toque para repetir.
+
+SINCRONIZAÇÃO (atualização)
+- Erro "Failed to fetch": acontecia quando o servidor do site não respondia (ou o site era aberto como arquivo). Agora o site passa sozinho
+  para o textdb.online. Se a rede bloquear tudo, a mensagem explica (internet, VPN ou bloqueador de anúncios).
+- Bolinha no cartão Sincronização (verde / amarela piscando / vermelha), com a hora da última sincronização e o resumo na linha de baixo.
+- A sincronização roda sozinha a cada 2 minutos com o site aberto e quando a internet volta.
+
+REFINOS VISUAIS (celular)
+- Galeria e Seguindo: o texto de status ficou menor e os botões (Selecionar / Limpar tudo, Rolagem infinita / Embaralhar) ficam organizados em linhas.
+- Favoritos vazio: aviso dentro de uma caixa tracejada, em vez de texto solto.
+(Esses ajustes estão no bloco "Refinos de telas (celular)" do CSS, fácil de remover.)
+- Grupos: o quadro de cada grupo ganhou um tom suave e um brilho na cor do grupo.
+- Títulos das telas: uma linha curta colorida embaixo (Grupos, Galeria, Favoritos etc.).
+
+LINK NO DISCORD (og-image.jpg + meta tags)
+- O link https://nerismb.github.io/Proj-N34/ agora aparece no Discord com título, descrição, imagem grande (og-image.jpg), faixa roxa e aviso +18.
+- Envie TAMBÉM o arquivo og-image.jpg para a mesma pasta do index.html (raiz do repositório).
+- O Discord guarda o cartão antigo por um tempo. Para ver o novo já: poste o link com algo no fim (ex.: .../Proj-N34/?v=2) ou espere algumas horas.
+- Se mudar o endereço do site, troque "nerismb.github.io/Proj-N34" nas meta tags do começo do index.html.
+
+MEUS LINKS (menu ☰)
+- No menu dos três traços (☰), toque em "Links": abre a folha "Meus links" com "＋ Adicionar", "Copiar todos" e "Editar" (↑ subir, ✎ renomear, ✕ remover).
+- "Copiar todos" copia uma linha por link neste formato:
+  * || https://linkteste.com || - ** Título do Link **
+- Só aceita endereços http/https. Os links entram na sincronização e no backup (iguais no PC e no celular).
+
+ATUALIZAÇÃO — SINCRONIZAÇÃO E CONFIGURAÇÕES
+- Removida a sincronização pelo GitHub (token/gist). Se havia um token guardado no aparelho, ele é apagado ao abrir o site.
+- Removido o botão "Testar conexão" (o botão Salvar basta).
+- A dica "Como conseguir o User ID e a API key" virou um popup que aparece só na primeira vez que as configurações abrem.
+- O cartão "Instalar o N34 no celular" da página inicial aparece no máximo a cada 3 dias (e some por 30 dias depois que você toca nele).
+  O botão "Instalar o N34 como app" nas configurações continua sempre disponível.
+- Sincronização mais segura:
+  * Se o serviço não devolver nada (apagou os dados ou mostrou uma página de erro), o site NÃO apaga mais o que está no aparelho: envia de novo.
+  * Se o serviço devolver uma cópia mais antiga que o último envio, o site reenvia a versão do aparelho em vez de ficar em erro.
+  * O servidor do site e o textdb.online têm tempo limite; se travar, aparece o erro e dá para tentar de novo (Sincronizar agora).
+
+
+NOVA ABA: MINHAS IMAGENS (menu ☰ > Minhas imagens, endereço /minhas)
+- Traz TODAS as imagens já enviadas em um canal do seu Discord (percorre o canal do começo ao fim, em segundo plano, e retoma de onde parou) e recebe as novas ao vivo. Fica em ordem de data (da mensagem mais antiga para a mais nova). Reduz cada uma para ficar abaixo do limite do site (5 MB, largura máx. 1200 px, WebP) e guarda neste navegador (IndexedDB). NÃO sincroniza entre aparelhos nem entra no backup. Limpar os dados do site apaga tudo. Para mudar o limite, edite minCfg no início do bloco "Minhas imagens" do index.html.
+- Ao reabrir o app ou reconectar, lê SÓ as mensagens novas: o N34 guarda o ponto onde parou (se esse ponto se perder, recomeça da imagem mais nova que já tem; "Limpar tudo" zera tudo e o canal será importado de novo). Baixa 3 imagens ao mesmo tempo e guarda uma miniatura leve de cada uma, para a grade aguentar milhares de imagens. Rolar a página carrega mais miniaturas.
+- Tocar na miniatura abre o visualizador (setas ‹ › ou teclas ← → no PC, Baixar, Remover). Selecionar / Limpar tudo funcionam como na Galeria.
+
+DISCORD (cartão no topo da aba)
+- O cartão mostra o estado (ponto roxo + etiqueta: desconectado / conectando / importando 42% / ao vivo / erro) e, durante a importação, uma barra de progresso com o tempo estimado, mesmo com o cartão fechado. A porcentagem é aproximada: usa a data das mensagens já lidas em relação ao período do canal. Aberto, ele mostra quantas imagens estão guardadas, quantas foram importadas nesta sessão e a última atividade.
+- O N34 conecta ao Discord por WebSocket (ao vivo, sem depender da regra CORS do navegador). Se o WebSocket não abrir, tenta a API comum com consulta a cada 4 s. Só funciona com o N34 aberto; ao reabrir, busca o que chegou nesse meio-tempo (se a API responder a este navegador).
+- Precisa de um bot seu: (1) discord.com/developers/applications > New Application > Bot > Reset Token; (2) na página Bot, ligue Message Content Intent; (3) OAuth2 > URL Generator: bot + View Channels + Read Message History, abra o link e adicione ao servidor; (4) copie o ID do canal (Modo desenvolvedor).
+- Cole o token e o ID (pode ser mais de um canal, separados por espaço) e toque em Conectar. A importação das imagens antigas usa a API comum do Discord; se o seu navegador bloquear essa API, só as imagens novas entram (o cartão avisa).
+- O token fica só neste aparelho (não entra na sincronização nem no backup). Use um bot só com essas duas permissões; se suspeitar de vazamento, gere outro token.
+- Só imagens anexadas contam. Imagens apagadas no Discord continuam aqui. Atualize também o sw.js (v51) e o 404.html junto com o index.html.
+
+
+MINHAS IMAGENS: além dos anexos, o N34 agora também importa do canal do Discord as imagens de mensagens ENCAMINHADAS e as imagens que chegam por link colado (embed de imagem ou preview de site). Cada imagem é guardada uma única vez, mesmo que a mensagem seja editada. GIFs de sites (Tenor, Giphy) e capas de vídeo não são importados.
+
+
+IMPORTAR AS IMAGENS ANTIGAS DO DISCORD (proxy)
+O navegador bloqueia a API do Discord, então o N34 só recebia as imagens NOVAS (ao vivo). Para trazer o histórico do canal:
+1) Crie um Cloudflare Worker gratuito e cole nele o arquivo extras/discord-proxy.js (passo a passo na própria tela Minhas imagens > Discord).
+2) Cole o endereço do worker no campo "Endereço do proxy" e toque em "Salvar e importar". O canal é lido desde o começo, sem repetir imagens que já estão guardadas.
+O token do bot não fica no worker: ele só passa pelo proxy em cada pedido. Para só o seu site poder usá-lo, crie no worker a variável ORIGEM com https://SEUUSUARIO.github.io.
+Correção: o marcador de leitura do canal não avança mais com mensagens ao vivo enquanto o histórico não foi lido por completo (antes isso podia fazer o N34 pular as imagens antigas).
