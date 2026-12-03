@@ -141,3 +141,13 @@ O navegador bloqueia a API do Discord, então o N34 só recebia as imagens NOVAS
 2) Cole o endereço do worker no campo "Endereço do proxy" e toque em "Salvar e importar". O canal é lido desde o começo, sem repetir imagens que já estão guardadas.
 O token do bot não fica no worker: ele só passa pelo proxy em cada pedido. Para só o seu site poder usá-lo, crie no worker a variável ORIGEM com https://SEUUSUARIO.github.io.
 Correção: o marcador de leitura do canal não avança mais com mensagens ao vivo enquanto o histórico não foi lido por completo (antes isso podia fazer o N34 pular as imagens antigas).
+
+
+MINHAS IMAGENS - VISUALIZADOR: agora é uma cópia do visualizador da Galeria. A imagem sempre cabe inteira na tela, as setas são as mesmas do resto do site, a barra de baixo tem Copiar, Baixar e Remover, o nome do arquivo não aparece mais (só "posição · data") e o botão voltar do celular fecha a imagem. Também dá para deslizar para o lado para trocar de imagem.
+O importador do Discord agora mostra o andamento ao vivo (mensagens lidas e imagens baixadas) e explica melhor quando o Discord recusa os pedidos do proxy.
+
+
+AJUDAS DO DISCORD: "Como criar o bot" some depois da primeira conexão e a ajuda do proxy some depois que você salva o proxy (ou toca em "Não quero, não mostrar mais"); ela só volta se o proxy falhar. A etiqueta "#número" das miniaturas de Minhas imagens foi removida (aparecia "#undefined").
+
+
+DISCORD: o campo do endereço do proxy (workers.dev) agora fica sempre disponível em "Proxy para as imagens antigas"; só as dicas passo a passo é que somem depois de configurar (ou em "Esconder estas dicas"). O progresso da importação ganhou porcentagem grande, barra listrada e etiquetas com imagens, mensagens lidas, downloads e tempo restante.
